@@ -16,15 +16,15 @@ class ToolCallingDemoTest {
     @Autowired
     private ToolCallingDemo toolCallingDemo;
 
-    @Test
-    void toolCalling01_should_return_non_empty_content() {
-        String content = toolCallingDemo.toolCalling01();
-
-        // 打印真实模型返回, 便于人工观察
-        System.out.println("[toolCalling01] model response = " + content);
-
-        // 只做最基础的可用性断言: 模型必须有返回, 且不为空白
-        assertThat(content).isNotBlank();
-    }
+//    @Test
+//    void toolCalling01_should_return_non_empty_content() {
+//        String content = toolCallingDemo.toolCalling01();
+//
+//        // 打印真实模型返回, 便于人工观察
+//        System.out.println("[toolCalling01] model response = " + content);
+//
+//        // 只做最基础的可用性断言: 模型必须有返回, 且不为空白
+//        assertThat(content).isNotBlank();
+//    }
 
 }

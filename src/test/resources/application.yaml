@@ -1,7 +1,14 @@
 spring:
+  # 测试环境未启动 PostgreSQL, 排除相关自动装配, 避免 HikariCP 因缺少 driver 而抛异常
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
+      - org.springframework.boot.jdbc.autoconfigure.DataSourceTransactionManagerAutoConfiguration
+      - org.springframework.boot.jdbc.autoconfigure.JdbcTemplateAutoConfiguration
+      - org.springframework.ai.vectorstore.pgvector.autoconfigure.PgVectorStoreAutoConfiguration
   ai:
     openai:
-      api-key: ${OPENAI_API_KEY}
+      api-key: { key }
       # 智谱 AI 的 OpenAI 兼容协议入口
       base-url: https://open.bigmodel.cn/api/paas/v4
       chat:

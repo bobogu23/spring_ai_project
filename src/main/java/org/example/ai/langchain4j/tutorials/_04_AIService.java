@@ -21,7 +21,7 @@ import java.util.List;
 public class _04_AIService {
 
     static ChatModel model = OpenAiChatModel.builder().apiKey("7d561f32a0c047b8a0041ee80cf950b1.YUx4vMquBxkEzLEU")
-            .modelName("glm-4-plus").baseUrl("https://open.bigmodel.cn/api/paas/v4")
+            .modelName("glm-4.5-air").baseUrl("https://open.bigmodel.cn/api/paas/v4")
             .responseFormat("json_schema")
 //            .strictJsonSchema(true)
             .logRequests(true)

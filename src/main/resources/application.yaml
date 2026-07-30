@@ -6,9 +6,13 @@ spring:
       base-url: https://open.bigmodel.cn/api/paas/v4
       chat:
         options:
-          # 智谱模型代码, 可选: glm-4-plus / glm-4 / glm-4-air / glm-4-flash / glm-4-long
-          model: glm-4-plus
+          # 智谱模型代码, 可选: glm-4.5-air / glm-4 / glm-4-air / glm-4-flash / glm-4-long
+          model: glm-4.5-air
           temperature: 0.7
+      embedding:
+        options:
+          # 智谱 embedding 模型代码, 可选: embedding-3 / embedding-2
+          model: embedding-3
     mcp:
       server:
         name: my-weather-server
@@ -17,3 +21,14 @@ spring:
         streamable-http:
           mcp-endpoint: /mcp
           keep-alive-interval: 30s
+    vectorstore:
+      pgvector:
+        dimensions: 1536
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        max-document-batch-size: 10000
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/gushunbin
+    username:
+    password:

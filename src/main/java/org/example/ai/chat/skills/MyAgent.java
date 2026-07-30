@@ -12,7 +12,7 @@ public class MyAgent {
 
     /**
      * 显式的系统提示词, 引导 glm 系列模型在匹配 skill 时主动调用 skills 工具.
-     * 由于 glm-4-plus 的 tool calling 触发阈值高于 Claude, 需要在这里加强指引.
+     * 由于 glm-4.5-air 的 tool calling 触发阈值高于 Claude, 需要在这里加强指引.
      */
     private static final String SKILL_ROUTING_SYSTEM_PROMPT = """
             You are an AI assistant equipped with the "skills" tool.

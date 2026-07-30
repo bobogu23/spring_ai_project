@@ -19,7 +19,7 @@ public class _03_Memory {
 
     public static void main(String[] args) throws ExecutionException, InterruptedException {
         OpenAiStreamingChatModel model = OpenAiStreamingChatModel.builder()
-                .modelName("glm-4-plus").baseUrl("https://open.bigmodel.cn/api/paas/v4")
+                .modelName("glm-4.5-air").baseUrl("https://open.bigmodel.cn/api/paas/v4")
                 .apiKey("7d561f32a0c047b8a0041ee80cf950b1.YUx4vMquBxkEzLEU")
                 .build();
 

@@ -76,7 +76,7 @@ public class PromptService {
 
     public String chat(String prompt) {
         var chatModel = OpenAiChatModel.builder()
-                .options(OpenAiChatOptions.builder().model("glm-4-plus")
+                .options(OpenAiChatOptions.builder().model("glm-4.5-air")
                         .baseUrl("https://open.bigmodel.cn/api/paas/v4").build())
                 .build();
         return chatModel.call(prompt);

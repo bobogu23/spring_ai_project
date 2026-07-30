@@ -1,0 +1,34 @@
+spring:
+  # pgvector profile: 保留 JDBC 自动装配以获得 JdbcTemplate/DataSource
+  # 只排除 PgVectorStoreAutoConfiguration, 避免与手写 pgVectorVectorStore Bean 重复
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.vectorstore.pgvector.autoconfigure.PgVectorStoreAutoConfiguration
+  ai:
+    openai:
+      api-key: 7d561f32a0c047b8a0041ee80cf950b1.YUx4vMquBxkEzLEU
+      # 智谱 AI 的 OpenAI 兼容协议入口
+      base-url: https://open.bigmodel.cn/api/paas/v4
+      chat:
+        options:
+          # 智谱模型代码, 可选: glm-4.5-air / glm-4 / glm-4-air / glm-4-flash / glm-4-long
+          model: glm-4.5-air
+          temperature: 0.7
+      embedding:
+        options:
+          # 智谱 embedding 模型代码, 可选: embedding-3 / embedding-2
+          model: embedding-3
+          # 显式限定输出 1024 维, 避开 pgvector HNSW 索引 2000 维的上限, embedding-3 支持 256/512/1024/2048
+          dimensions: 1024
+    vectorstore:
+      pgvector:
+        # 与 embedding 输出维度保持一致
+        dimensions: 1024
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        max-document-batch-size: 10000
+  datasource:
+    url: jdbc:postgresql://localhost:5432/gushunbin
+    username: gushunbin
+    password:
+    driver-class-name: org.postgresql.Driver
